@@ -1,0 +1,8 @@
+# Livrable 2 — Windows natif, Python 3.10 et GPU TensorFlow 2.10
+tensorflow==2.10.*
+numpy>=1.23,<1.24
+pandas>=1.5,<2.0
+scikit-learn>=1.2,<1.5
+matplotlib>=3.6,<3.9
+jupyterlab>=4.0
+ipykernel>=6.0

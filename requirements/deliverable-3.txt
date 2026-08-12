@@ -1,0 +1,16 @@
+# Livrable 3 — image captioning (Python 3.10 / TensorFlow 2.10)
+tensorflow==2.10.*
+numpy>=1.23,<1.24
+pandas>=1.5,<2.0
+matplotlib>=3.6,<3.9
+Pillow>=9.5
+tqdm>=4.65
+transformers==4.25.1
+sentencepiece>=0.1.99
+h5py>=3.7,<3.11
+jupyterlab>=4.0
+ipykernel>=6.0
+ipywidgets>=8.0
+
+# Option scientifique : installer séparément `pycocoevalcap>=1.2` puis mettre
+# REQUIRE_OFFICIAL_COCO_METRICS=True dans le notebook.

@@ -1,0 +1,2 @@
+demo/models/*.keras filter=lfs diff=lfs merge=lfs -text
+demo/models/*.h5 filter=lfs diff=lfs merge=lfs -text

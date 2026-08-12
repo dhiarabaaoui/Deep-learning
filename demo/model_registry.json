@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "l1": {
+    "model": "mobilenet_v2",
+    "file": "l1_mobilenet_v2.keras",
+    "sha256": "9029cfee0f9388fa19f8bd4e216ab8b82bbb417c83a0f486bdc18be76a498061",
+    "input_size": [128, 128],
+    "threshold": 0.585,
+    "output": "photo_probability"
+  },
+  "l2": {
+    "model": "autoencoder_mae_ssim",
+    "file": "l2_autoencoder_mae_ssim.keras",
+    "sha256": "73ebcd79f48482e84dfad1d80555f0f7d2e6bbe776182777149a4f68612d25b6",
+    "input_size": [128, 128],
+    "training_degradation": "gaussian_noise",
+    "training_sigma": 0.15
+  },
+  "l3": {
+    "model": "vit_transformer",
+    "file": "l3_vit_transformer.weights.h5",
+    "sha256": "7d148b2c6c00ebb161aee182cf28aed82207e2875955c9bd2b838c3766255c7e",
+    "tokenizer_file": "l3_tokenizer.json",
+    "tokenizer_file_sha256": "127fbcb517d2a9c91b6d04b28b89e59c0c441a63c1bec8b7f22b0c090612e565",
+    "text_config_file": "l3_text_config.json",
+    "text_config_file_sha256": "60dc998ccaea89b83c0806aa7802781819055eb277c8ae003d4c63a51d3809a4",
+    "encoder_model": "google/vit-base-patch16-224-in21k",
+    "strategy": "greedy",
+    "no_repeat_ngram": 3,
+    "max_token_repetitions": 3,
+    "language": "en"
+  }
+}

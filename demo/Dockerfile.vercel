@@ -1,0 +1,57 @@
+FROM python:3.10-slim AS dependencies
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HF_HUB_DISABLE_TELEMETRY=1
+
+WORKDIR /build
+COPY requirements-demo.txt ./requirements-demo.txt
+
+# Vercel is CPU-only. Keep the Windows/GPU-compatible local requirements file
+# untouched and select the much smaller Linux CPU wheel only in this image.
+RUN sed 's/^tensorflow==/tensorflow-cpu==/' requirements-demo.txt > requirements-vercel.txt && \
+    python -m pip install --upgrade pip && \
+    python -m pip install --target /opt/runtime -r requirements-vercel.txt
+
+# Save the public frozen encoder as a simple local model directory.
+RUN PYTHONPATH=/opt/runtime python -c "from transformers import TFViTModel; model=TFViTModel.from_pretrained('google/vit-base-patch16-224-in21k'); model.save_pretrained('/opt/vit')"
+
+# VCR rejects very large individual blobs. TensorFlow CPU is compact enough to
+# stay in the image; only the ViT checkpoint is split for registry transport.
+RUN mkdir -p /opt/vitchunks /opt/groups/tensorflow /opt/groups/scientific && \
+    split -b 128m /opt/vit/tf_model.h5 /opt/vitchunks/vitpart- && \
+    rm /opt/vit/tf_model.h5 && \
+    rm -rf /opt/runtime/tensorflow/include /opt/runtime/tensorflow/python/kernel_tests && \
+    find /opt/runtime -type d -name __pycache__ -prune -exec rm -rf '{}' + && \
+    for item in /opt/runtime/tensorflow /opt/runtime/tensorflow*-*.dist-info; do mv "$item" /opt/groups/tensorflow/; done && \
+    for pattern in numpy 'numpy-*' 'numpy.*' clang 'libclang-*' transformers 'transformers-*' tokenizers 'tokenizers-*' 'tokenizers.*'; do \
+      for item in /opt/runtime/$pattern; do [ ! -e "$item" ] || mv "$item" /opt/groups/scientific/; done; \
+    done
+
+
+FROM python:3.10-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    VIT_MODEL_PATH=/tmp/vit \
+    VIT_CHUNKS_PATH=/opt/vitchunks
+
+RUN useradd --create-home --uid 1000 user
+WORKDIR /home/user/app
+
+# Keep every exported layer below Vercel Container Registry's upload ceiling.
+COPY --from=dependencies /opt/runtime/ /usr/local/lib/python3.10/site-packages/
+COPY --from=dependencies /opt/groups/scientific/ /usr/local/lib/python3.10/site-packages/
+COPY --from=dependencies /opt/groups/tensorflow/ /usr/local/lib/python3.10/site-packages/
+COPY --from=dependencies /opt/vit/config.json /opt/vit/config.json
+
+COPY --from=dependencies /opt/vitchunks/vitpart-aa /opt/vitchunks/vitpart-aa
+COPY --from=dependencies /opt/vitchunks/vitpart-ab /opt/vitchunks/vitpart-ab
+COPY --from=dependencies /opt/vitchunks/vitpart-ac /opt/vitchunks/vitpart-ac
+
+COPY --chown=user:user demo ./demo
+USER user
+
+# Start the web server immediately. L3 reconstructs the ViT checkpoint lazily.
+CMD ["sh", "-c", "mkdir -p /tmp/vit && cp /opt/vit/config.json /tmp/vit/config.json && exec python -m demo.server"]

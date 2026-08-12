@@ -1,0 +1,63 @@
+# Datasets (never commit project data)
+Copy Dataset/
+data/
+*.zip
+*.tar
+*.tar.gz
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Models, extracted features and experiment outputs
+artifacts/
+*.keras
+*.h5
+*.hdf5
+*.ckpt
+*.pkl
+*.pickle
+*.npy
+*.npz
+tuner*/
+my_dir/
+
+# Selected deployment bundle (tracked through Git LFS)
+!demo/models/
+!demo/models/*.keras
+!demo/models/*.h5
+!demo/models/*.json
+
+# Generated standalone hosting package
+dist/
+.vercel/
+
+# Editors and operating systems
+.agents/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Local working archive (legacy notebooks and notebook builders)
+_local_archive/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example

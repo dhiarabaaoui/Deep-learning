@@ -1,0 +1,8 @@
+{
+  "vocab_size": 10000,
+  "caption_length": 21,
+  "pad_id": 0,
+  "oov_id": 1,
+  "start_id": 3,
+  "end_id": 4
+}

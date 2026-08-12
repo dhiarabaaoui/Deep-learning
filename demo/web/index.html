@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110f" />
+    <meta name="description" content="TouNum Vision Lab transforme vos images en contenus fiables, plus propres et immédiatement exploitables." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TouNum Vision Lab" />
+    <meta property="og:description" content="Détecter. Restaurer. Décrire. Trois solutions visuelles, utilisables séparément." />
+    <meta property="og:image" content="__OG_IMAGE_URL__" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TouNum Vision Lab" />
+    <meta name="twitter:description" content="Détecter. Restaurer. Décrire." />
+    <meta name="twitter:image" content="__OG_IMAGE_URL__" />
+    <title>TouNum Vision Lab — Donnez plus de valeur à chaque image</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=4" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="TouNum Vision Lab, accueil">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>TouNum <strong>Vision Lab</strong></span>
+      </a>
+      <nav aria-label="Navigation des solutions">
+        <a href="#livrable-1">Détecter</a>
+        <a href="#livrable-2">Restaurer</a>
+        <a href="#livrable-3">Décrire</a>
+      </nav>
+      <span class="live-pill"><i></i> Démo disponible</span>
+    </header>
+
+    <main id="top">
+      <section class="hero shell hero-business">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>3 solutions</span> Une plateforme visuelle</p>
+          <h1>Donnez plus de valeur<br /><em>à chaque image.</em></h1>
+          <p class="hero-lead">
+            Contrôlez la nature d’un visuel, améliorez sa qualité ou transformez-le
+            en description. Chaque solution fonctionne seule, selon votre besoin.
+          </p>
+          <a class="primary-button hero-cta" href="#livrable-1"><span>Découvrir les solutions</span><b aria-hidden="true">↓</b></a>
+        </div>
+        <div class="solution-preview" aria-label="Les trois solutions TouNum">
+          <article><span>01</span><div><strong>Détecter</strong><p>Vérifier instantanément la nature d’un visuel.</p></div><b>→</b></article>
+          <article><span>02</span><div><strong>Restaurer</strong><p>Réduire le bruit qui dégrade une photographie.</p></div><b>→</b></article>
+          <article><span>03</span><div><strong>Décrire</strong><p>Créer automatiquement un texte à partir d’une photo.</p></div><b>→</b></article>
+          <p class="preview-note">Trois usages indépendants · Une expérience cohérente</p>
+        </div>
+      </section>
+
+      <section class="chapter shell chapter-l1" id="livrable-1">
+        <div class="chapter-heading">
+          <p class="chapter-number">Solution 01</p>
+          <div>
+            <h2>Fiabilisez vos contenus dès le premier regard.</h2>
+            <p>
+              Distinguez automatiquement une photographie réelle d’un autre type
+              d’image, comme un dessin, une peinture, un croquis ou une illustration.
+            </p>
+          </div>
+          <span class="tech-tag">Contrôle visuel</span>
+        </div>
+
+        <div class="standalone-tool l1-tool">
+          <article class="tool-input-card">
+            <div class="tool-card-title"><span>Votre image</span><small>PNG, JPG ou WEBP</small></div>
+            <label class="mini-drop" id="l1-drop" for="l1-input">
+              <input id="l1-input" type="file" accept="image/png,image/jpeg,image/webp" />
+              <img id="l1-preview" alt="Image à contrôler" />
+              <span><b>↗</b><strong>Importer une image</strong><small>Cliquez ou déposez votre fichier</small></span>
+            </label>
+            <div class="example-picker compact-picker" aria-label="Exemples pour la détection">
+              <p>Ou essayez un exemple</p>
+              <div class="example-grid example-grid-four">
+                <button class="example-choice" type="button" data-tool="l1" data-src="/assets/examples/photo_01.png" data-name="Photo 01"><img src="/assets/examples/photo_01.png" alt="Table avec des fruits" /><span>Photo 01</span></button>
+                <button class="example-choice" type="button" data-tool="l1" data-src="/assets/examples/photo_02.png" data-name="Photo 02"><img src="/assets/examples/photo_02.png" alt="Rue urbaine" /><span>Photo 02</span></button>
+                <button class="example-choice" type="button" data-tool="l1" data-src="/assets/examples/non_photo_01.png" data-name="Illustration 01"><img src="/assets/examples/non_photo_01.png" alt="Paysage imaginaire illustré" /><span>Illustration 01</span></button>
+                <button class="example-choice" type="button" data-tool="l1" data-src="/assets/examples/non_photo_02.png" data-name="Illustration 02"><img src="/assets/examples/non_photo_02.png" alt="Chien dessiné" /><span>Illustration 02</span></button>
+              </div>
+            </div>
+            <button class="primary-button full-button" id="l1-run" type="button" disabled><span>Vérifier l’image</span><b>→</b></button>
+            <p class="tool-status" id="l1-status" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="business-result l1-result">
+            <p class="card-label">Résultat du contrôle</p>
+            <div class="result-placeholder" id="l1-placeholder"><span>01</span><p>Le diagnostic apparaîtra ici.</p></div>
+            <div class="decision-business" id="l1-result" hidden>
+              <span class="decision-orb" id="decision-orb"></span>
+              <p id="decision-kicker">Visuel reconnu comme</p>
+              <h3 id="decision-label">—</h3>
+              <div class="trust-score"><span>Confiance du diagnostic</span><strong id="decision-confidence">—</strong></div>
+              <p class="result-message" id="l1-message"></p>
+            </div>
+          </article>
+
+          <article class="value-card">
+            <p class="card-label">Valeur pour votre activité</p>
+            <h3>Un contrôle rapide avant utilisation.</h3>
+            <p>Réduisez les erreurs de contenu et automatisez le tri de grandes collections d’images.</p>
+            <ul><li>Validation instantanée</li><li>Décision facile à comprendre</li><li>Utilisable sur vos propres images</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter shell chapter-l2" id="livrable-2">
+        <div class="chapter-heading">
+          <p class="chapter-number">Solution 02</p>
+          <div>
+            <h2>Retrouvez une photographie débarrassée de son bruit visuel.</h2>
+            <p>
+              Réduisez les grains et pixels parasites d’une photographie bruitée
+              afin de récupérer une version plus propre et plus lisible.
+            </p>
+          </div>
+          <span class="tech-tag">Débruitage d’image</span>
+        </div>
+
+        <div class="l2-start-card">
+          <div class="l2-start-copy">
+            <p class="workflow-step">Étape 1</p>
+            <h3>Choisissez une photo normale.</h3>
+            <p>Vous n’avez rien à préparer : la démonstration ajoutera automatiquement du bruit à cette photo, puis demandera au modèle de la restaurer.</p>
+            <ol class="mini-process" aria-label="Déroulement de la démonstration">
+              <li><span>1</span> Photo originale</li>
+              <li><span>2</span> Bruit ajouté</li>
+              <li><span>3</span> Photo restaurée</li>
+            </ol>
+          </div>
+          <div class="tool-source l2-source">
+            <label class="source-drop" id="l2-drop" for="l2-input">
+              <input id="l2-input" type="file" accept="image/png,image/jpeg,image/webp" />
+              <img id="l2-preview" alt="Photographie normale sélectionnée" />
+              <span><b>↗</b><strong>Importer votre photo</strong><small>Choisissez une photographie normale, sans ajouter de bruit</small></span>
+            </label>
+            <div class="example-picker" aria-label="Photos d’exemple pour le débruitage">
+              <p>Vous pouvez aussi choisir une photo existante</p>
+              <div class="example-grid">
+                <button class="example-choice" type="button" data-tool="l2" data-src="/assets/examples/photo_01.png" data-name="Photo de fruits"><img src="/assets/examples/photo_01.png" alt="Table avec des fruits" /><span>Photo de fruits</span></button>
+                <button class="example-choice" type="button" data-tool="l2" data-src="/assets/examples/photo_02.png" data-name="Photo de rue"><img src="/assets/examples/photo_02.png" alt="Rue urbaine" /><span>Photo de rue</span></button>
+              </div>
+            </div>
+            <button class="reuse-button" id="l2-reuse" type="button" disabled><span>↙</span> Reprendre la photo utilisée dans la solution 01</button>
+            <button class="primary-button full-button coral-button" id="l2-run" type="button" disabled><span>Voir la démonstration</span><b>→</b></button>
+            <p class="tool-status" id="l2-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="l2-results">
+          <div class="l2-results-heading">
+            <p class="workflow-step">Étape 2</p>
+            <h3>Comparez la photo bruitée avec la photo restaurée.</h3>
+            <p>L’original reste affiché comme référence. En dessous, vous voyez la photo bruitée face au résultat restauré.</p>
+          </div>
+          <figure class="image-frame l2-original-frame">
+            <figcaption><span>01</span><i>Photo originale</i><b>Référence</b></figcaption>
+            <div class="image-stage"><img id="original-result" alt="Photo originale de référence" /><p>Choisissez d’abord une photo</p></div>
+          </figure>
+          <div class="comparison-transition"><span>↓</span><p>La démo ajoute automatiquement du bruit, puis le modèle tente de retrouver une image propre.</p></div>
+          <div class="l2-compare-grid">
+            <figure class="image-frame" id="degraded-frame"><figcaption><span>02</span><i>Photo bruitée</i><b>Avant</b></figcaption><div class="image-stage"><img id="degraded-result" alt="Photo après ajout automatique du bruit" /><p>Le bruit ajouté apparaîtra ici</p></div></figure>
+            <figure class="image-frame featured"><figcaption><span>03</span><i>Photo restaurée par le modèle</i><b>Après</b></figcaption><div class="image-stage"><img id="restored-result" alt="Photo restaurée par le modèle" /><p>Le résultat restauré apparaîtra ici</p></div></figure>
+          </div>
+        </div>
+        <div class="metrics-row business-metrics">
+          <article><span>Qualité visuelle gagnée</span><strong id="psnr-gain">—</strong><small id="psnr-label">Mesure objective</small></article>
+          <article><span>Structure préservée</span><strong id="ssim-gain">—</strong><small id="ssim-label">Similarité de l’image</small></article>
+          <article><span>Erreur visuelle réduite</span><strong id="mae-gain">—</strong><small id="mae-label">Écart avec l’original</small></article>
+          <article><span>Temps de traitement</span><strong id="l2-time">—</strong><small>Résultat immédiat</small></article>
+        </div>
+      </section>
+
+      <section class="chapter shell chapter-l3" id="livrable-3">
+        <div class="chapter-heading">
+          <p class="chapter-number">Solution 03</p>
+          <div>
+            <h2>Transformez chaque photo en contenu prêt à l’emploi.</h2>
+            <p>
+              Générez automatiquement une description claire pour accélérer
+              l’accessibilité, l’indexation et la création de contenus visuels.
+            </p>
+          </div>
+          <span class="tech-tag">Description automatique</span>
+        </div>
+
+        <div class="caption-stage standalone-caption">
+          <div class="caption-source">
+            <label class="source-drop caption-drop" id="l3-drop" for="l3-input">
+              <input id="l3-input" type="file" accept="image/png,image/jpeg,image/webp" />
+              <img id="l3-preview" alt="Image à décrire" />
+              <span><b>↗</b><strong>Choisir une photo à décrire</strong><small>Importez une nouvelle image pour cette solution</small></span>
+            </label>
+            <div class="example-picker" aria-label="Exemples pour la description">
+              <p>Ou choisissez une photo d’exemple</p>
+              <div class="example-grid">
+                <button class="example-choice" type="button" data-tool="l3" data-src="/assets/examples/photo_01.png" data-name="Photo 01"><img src="/assets/examples/photo_01.png" alt="Table avec des fruits" /><span>Photo 01</span></button>
+                <button class="example-choice" type="button" data-tool="l3" data-src="/assets/examples/photo_02.png" data-name="Photo 02"><img src="/assets/examples/photo_02.png" alt="Rue urbaine" /><span>Photo 02</span></button>
+              </div>
+            </div>
+            <button class="reuse-button violet-reuse" id="l3-reuse" type="button" disabled><span>↙</span> Utiliser l’image de la solution 02</button>
+            <button class="primary-button full-button violet-button" id="l3-run" type="button" disabled><span>Générer la description</span><b>→</b></button>
+            <p class="tool-status" id="l3-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="caption-result business-caption-result">
+            <p class="card-label">Description proposée</p>
+            <blockquote id="caption-text">“Votre description apparaîtra ici.”</blockquote>
+            <p class="caption-use">Prête à enrichir une fiche produit, une médiathèque ou un contenu accessible.</p>
+            <div class="caption-time"><span>Temps de génération</span><strong id="caption-time">—</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-band shell">
+        <div><p class="eyebrow">TouNum Vision Lab</p><h2>Une image.<br />Trois opportunités.</h2></div>
+        <div class="final-stats"><span><strong>3</strong><small>Solutions indépendantes</small></span><span><strong>1 clic</strong><small>Pour obtenir un résultat</small></span><span><strong>Vos images</strong><small>Testées directement</small></span></div>
+      </section>
+    </main>
+
+    <footer class="shell"><p>TouNum Vision Lab · Démonstrateur de solutions visuelles intelligentes</p><p>Aucune image n’est enregistrée par l’application.</p></footer>
+    <script src="/assets/app.js?v=4" defer></script>
+  </body>
+</html>

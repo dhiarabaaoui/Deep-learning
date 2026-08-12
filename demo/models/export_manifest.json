@@ -1,0 +1,27 @@
+[
+  {
+    "file": "l1_mobilenet_v2.keras",
+    "bytes": 9364136,
+    "sha256": "9029cfee0f9388fa19f8bd4e216ab8b82bbb417c83a0f486bdc18be76a498061"
+  },
+  {
+    "file": "l2_autoencoder_mae_ssim.keras",
+    "bytes": 4082808,
+    "sha256": "73ebcd79f48482e84dfad1d80555f0f7d2e6bbe776182777149a4f68612d25b6"
+  },
+  {
+    "file": "l3_vit_transformer.weights.h5",
+    "bytes": 29825648,
+    "sha256": "7d148b2c6c00ebb161aee182cf28aed82207e2875955c9bd2b838c3766255c7e"
+  },
+  {
+    "file": "l3_tokenizer.json",
+    "bytes": 1143085,
+    "sha256": "127fbcb517d2a9c91b6d04b28b89e59c0c441a63c1bec8b7f22b0c090612e565"
+  },
+  {
+    "file": "l3_text_config.json",
+    "bytes": 118,
+    "sha256": "60dc998ccaea89b83c0806aa7802781819055eb277c8ae003d4c63a51d3809a4"
+  }
+]
