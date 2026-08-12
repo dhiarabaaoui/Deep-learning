@@ -10,9 +10,6 @@ evaluates and deploys three complementary capabilities: recognizing whether a
 visual is a photograph, reducing Gaussian noise in photographs and generating
 an English description of an image.
 
-> README preparation status: the final product screenshot and the global
-> architecture visual will be added before publication.
-
 ## Try the product
 
 The public demonstration is available at
@@ -20,7 +17,10 @@ The public demonstration is available at
 Each solution can be tested independently with a personal image or a curated
 example.
 
-<!-- TODO: insert the user-approved product screenshot here. -->
+[![TouNum Vision Lab web demonstration](docs/assets/product-demo.png)](https://tounum-vision-lab.vercel.app)
+
+*The public interface gives independent access to photo detection, image
+restoration and automatic description. Click the preview to open the live demo.*
 
 ## Three independent solutions
 
@@ -44,8 +44,13 @@ in particular, the captioning scores are not official COCO-server scores.
 
 ## Project architecture
 
-<!-- TODO: insert the user-provided global architecture visual here and add a
-short explanation of the training-to-deployment flow. -->
+![TouNum Vision Lab global architecture](docs/assets/project-architecture.png)
+
+Each capability is an independent inference pipeline: MobileNetV2 classifies
+the nature of a visual, the convolutional autoencoder restores a noisy photo,
+and the ViT--Transformer model generates a caption. The selected TensorFlow
+artefacts are exposed through a shared FastAPI application and a unified web
+interface deployed on Vercel.
 
 ## Repository map
 
